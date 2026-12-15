@@ -119,9 +119,9 @@ Ví dụ dưới đây trích trực tiếp bản ghi tham chiếu của câu th
 
 \section{Hướng dẫn chấm lại ngoại tuyến và tái lập}
 
-Sau khi cài đặt gói (\texttt{python -m pip install -e '.[dev]'}), lệnh sau chấm lại toàn bộ 7 phương pháp trên 644 câu từ các tệp dự đoán đã lưu mà không cần gọi API:
+Sau khi cài đặt gói (\texttt{python -m pip install -e '.[dev]'}), lệnh sau chấm lại sáu cấu hình đối chứng trong Chương~\ref{ch:evaluation} trên 644 câu có nhãn tham chiếu xác định, không cần gọi API. Lệnh cũng chấm phiên bản Proposed dùng một mô hình đối chiếu nghĩa từ tệp \path{benchmarks/behavior_250/reachability/predictions/judges.json}; phiên bản này có 594 câu đúng, 6 câu sai và 44 câu chưa kết luận.
 
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Lệnh chấm lại ngoại tuyến bảng kết quả Chương 6}]
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Lệnh chấm lại ngoại tuyến sáu cấu hình đối chứng và Proposed phiên bản một mô hình}]
 bench=benchmarks/behavior_250
 exp="$bench/reachability"
 mkdir -p results
@@ -134,6 +134,8 @@ python tools/score_cot_behavior.py \
   --geval "$exp/predictions/geval.json" \
   --satlm "$exp/satlm_250/predictions.json"
 \end{lstlisting}
+
+Dòng Proposed trong bảng kết quả Chương~\ref{ch:evaluation} dùng phiên bản bỏ phiếu đa số 2/3. Để chấm lại dòng này mà không gọi API, lấy trường \texttt{new} trong tệp \path{benchmarks/behavior_250/semantic_vote_250/report.json}. Đối chiếu theo chương trình, bước và câu; thay riêng phán quyết \texttt{proposed} trong một bản sao của tệp \path{benchmarks/behavior_250/reachability/predictions/judges.json}, rồi chấm bằng lệnh trên với cùng tệp nhãn tham chiếu. Kết quả trên 644 câu là 591 đúng, 1 sai và 52 chưa kết luận. Kết quả của sáu cấu hình đối chứng không thay đổi.
 
 Để chạy lại pipeline đề xuất với cổng đối chiếu nghĩa bỏ phiếu đa số 2/3 bằng ba mô hình độc lập (hỗ trợ cấu hình endpoint riêng qua \texttt{COT\_JUDGE\_N\_BASE\_URL} và \texttt{COT\_JUDGE\_N\_API\_KEY}):
 
